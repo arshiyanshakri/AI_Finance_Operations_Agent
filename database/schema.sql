@@ -1,9 +1,7 @@
 PRAGMA foreign_keys = ON;
 
 
--- ============================================
 -- TABLE 1: CUSTOMERS
--- ============================================
 
 CREATE TABLE IF NOT EXISTS customers
 (
@@ -15,9 +13,7 @@ CREATE TABLE IF NOT EXISTS customers
 );
 
 
--- ============================================
 -- TABLE 2: INVOICES
--- ============================================
 
 CREATE TABLE IF NOT EXISTS invoices
 (
@@ -44,9 +40,7 @@ CREATE TABLE IF NOT EXISTS invoices
 );
 
 
--- ============================================
 -- TABLE 3: PAYMENTS
--- ============================================
 
 CREATE TABLE IF NOT EXISTS payments
 (
@@ -82,9 +76,7 @@ CREATE TABLE IF NOT EXISTS payments
 );
 
 
--- ============================================
 -- INDEXES
--- ============================================
 
 CREATE INDEX IF NOT EXISTS idx_invoice_customer
 ON invoices(customer_id);

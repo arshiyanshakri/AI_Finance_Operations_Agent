@@ -14,8 +14,10 @@ def get_overdue_invoices() -> list[dict]:
     conn=get_connection()
 
     try:
-        query="""select * from vw_invoice_summary where outstanding_amount>0 AND due_date < DATE('now','localtime')"""
+        query="""select * from vw_invoice_summary where outstanding_amount>0 
+        AND due_date < DATE('now','localtime')"""
         rows=conn.execute(query).fetchall()
+        #print(rows)
 
         return [dict(row) for row in rows] #List comprehension
 
@@ -210,6 +212,7 @@ def draft_payment_reminder(customer_id: str) -> dict:
         for invoice in invoices:
             invoice.pop("email")
 
+        #print(balance)
         # Return structured information
         return {
             "status": "ready_to_draft",
@@ -227,5 +230,5 @@ def draft_payment_reminder(customer_id: str) -> dict:
         conn.close()
 
 if __name__ == "__main__":
-    result = draft_payment_reminder('C003')
+    result = draft_payment_reminder('C001')
     print(json.dumps(result, indent=4))

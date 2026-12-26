@@ -2,10 +2,7 @@ PRAGMA foreign_keys = ON;
 
 BEGIN TRANSACTION;
 
-
--- ============================================
 -- 1. INSERT CUSTOMER DATA
--- ============================================
 
 INSERT INTO customers
 (
@@ -46,10 +43,7 @@ VALUES
  'finance.bluewave@example.com', 'Noida');
 
 
--- ============================================
 -- 2. INSERT INVOICE DATA
--- All amounts are stored in paise
--- ============================================
 
 INSERT INTO invoices
 (
@@ -243,9 +237,7 @@ VALUES
 -- Customer C010 intentionally has no invoices
 
 
--- ============================================
 -- 3. INSERT PAYMENT DATA
--- ============================================
 
 INSERT INTO payments
 (
