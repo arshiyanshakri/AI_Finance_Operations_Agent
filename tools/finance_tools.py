@@ -5,7 +5,12 @@ import json
 
 def get_overdue_invoices() -> list[dict]:
     """
-    Retrieve all overdue invoices with unpaid balances.
+    Retrieve all unpaid or partially paid invoices
+    whose due dates have passed.
+
+    Returns:
+        A list of overdue invoices with customer details,
+        due dates and outstanding amounts in paise.
     """
     conn=get_connection()
 
@@ -19,10 +24,17 @@ def get_overdue_invoices() -> list[dict]:
         conn.close()
 
 
-def get_customer_balance(customer_id)-> int:
+def get_customer_balance(customer_id: str) -> dict:
     """
-    Retrieve the outstanding and overdue balance
-    for a specified customer.
+    Retrieve the financial balance of a specific customer,
+    including total billed, total paid, outstanding balance
+    and overdue balance in INR.
+
+    Args:
+        customer_id: Unique customer identifier, e.g. C001.
+
+    Returns:
+        A dictionary containing the customer's financial summary.
     """
     conn=get_connection()
 
@@ -56,6 +68,22 @@ def get_customer_balance(customer_id)-> int:
 
     finally:
         conn.close()
+
+
+def summarize_outstanding_payments() -> dict:
+    """
+    Summarize outstanding payments across all customers.
+    """
+    pass
+
+
+def draft_payment_reminder(customer_id: str) -> dict:
+    """
+    Prepare a payment reminder draft for a customer
+    with overdue invoices.
+    """
+    pass
+
 
 if __name__ == "__main__":
     result = get_customer_balance('C001')
